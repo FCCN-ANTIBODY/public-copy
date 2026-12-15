@@ -1,0 +1,23 @@
+:root { --ink: #1b1b1b; --paper: #fbfaf7; --quiet: #6b6b6b; --rule: #d9d6cf; --link: #5b3f8c; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --ink: #ecebe7; --paper: #141414; --quiet: #9a9a9a; --rule: #333; --link: #c7b5ef; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 Georgia, "Times New Roman", serif; }
+a { color: var(--link); }
+.mast { border-bottom: 1px solid var(--rule); padding: 1rem 1.25rem; font: 600 0.9rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+.mast a { color: var(--ink); text-decoration: none; }
+main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.5rem 0; }
+.by, .provenance, .tags { font: 0.8rem/1.5 ui-monospace, Menlo, monospace; color: var(--quiet); }
+.tags { list-style: none; padding: 0; margin: 0.25rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.copies { list-style: none; padding: 0; }
+.copies > li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+.copies > li > a { font-size: 1.15rem; }
+.copies .by { display: block; }
+.body img, .body iframe { max-width: 100%; }
+.body blockquote { margin: 1rem 0; padding: 0 1rem; border-left: 2px solid var(--rule); }
+.body header h5 { font: inherit; margin: 1rem 0; padding: 0.75rem 1rem; border-left: 2px solid var(--link); }
+.provenance { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.journals { list-style: none; padding: 0; }
+.journals > li { margin: 0 0 2rem; }
+.journals h2 { font: 600 0.9rem/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.08em; margin: 0 0 0.5rem; }
+.body figure { margin: 1.5rem 0; } .body figcaption { font-size: 0.85rem; color: var(--quiet); }
+.body aside.side { margin: 1rem 0; }

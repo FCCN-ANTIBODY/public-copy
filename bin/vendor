@@ -1,0 +1,9 @@
+#!/bin/sh
+# Copy the renderer from .jekyll-enough and the engine's includes from .journal-engine; change them upstream.
+set -eu
+cd "$(dirname "$0")/.."
+git submodule update --init -- .jekyll-enough .journal-engine
+mkdir -p lib/jekyll-enough _includes
+for f in .jekyll-enough/*.mjs; do case "$f" in *.test.mjs|*/test.mjs) ;; *) cp "$f" lib/jekyll-enough/ ;; esac; done
+cp -R .journal-engine/_includes/. _includes/
+echo "vendor: jekyll-enough $(git -C .jekyll-enough rev-parse --short HEAD), journal engine $(git -C .journal-engine rev-parse --short HEAD)"

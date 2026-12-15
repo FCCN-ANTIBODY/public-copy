@@ -1,0 +1,6 @@
+title: Public Copy
+permalink: pretty
+defaults:
+  - scope: {path: ""}
+    values:
+      layout: copy

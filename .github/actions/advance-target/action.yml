@@ -1,0 +1,47 @@
+name: Advance Public Copy pin
+description: >-
+  For a workspace that mounts Public Copy as a target (civic-node). Moves the pin to the tip of
+  `track` only when the smoke test (bin/check.mjs) passes there, so the pin is always a proven
+  commit. Pre-production is Public Copy's own main; the pin is what is promoted.
+
+inputs:
+  path:
+    description: Where the workspace mounts Public Copy.
+    required: false
+    default: .public-copy
+  track:
+    description: The branch to advance to.
+    required: false
+    default: main
+
+runs:
+  using: composite
+  steps:
+    - name: Smoke test the tip, roll the pin if it passes
+      shell: bash
+      env:
+        TARGET: ${{ inputs.path }}
+        TRACK: ${{ inputs.track }}
+      run: |
+        set -euo pipefail
+        git -C "$TARGET" fetch -q origin "refs/heads/$TRACK"
+        tip="$(git -C "$TARGET" rev-parse FETCH_HEAD)"
+        pinned="$(git ls-tree HEAD "$TARGET" | awk '{print $3}')"
+        if [ "$tip" = "$pinned" ]; then echo "public-copy: pinned at the tip already ($tip)"; exit 0; fi
+        git -C "$TARGET" checkout -q "$tip"
+        if ! (cd "$TARGET" && node bin/check.mjs); then
+          echo "public-copy: $tip fails its smoke test; the pin stays at $pinned" >&2
+          git -C "$TARGET" checkout -q "$pinned"
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add "$TARGET"
+        git commit -q -m "ci: roll Public Copy to $tip, smoke tested [skip ci]" -- "$TARGET"
+        for attempt in 1 2 3 4 5; do
+          if git push -q origin HEAD:main; then exit 0; fi
+          git fetch -q origin main
+          git rebase -q origin/main || { git rebase --abort; break; }
+        done
+        echo "push to main failed after retries" >&2
+        exit 1

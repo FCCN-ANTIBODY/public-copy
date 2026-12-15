@@ -1,0 +1,10 @@
+{
+  "comment": "No build: the repository is the site. See README.md.",
+  "type": "module",
+  "scripts": {
+    "take": "node bin/take.mjs",
+    "serve": "node bin/serve.mjs",
+    "vendor": "bin/vendor",
+    "test": "node bin/check.mjs && node test/take.test.mjs"
+  }
+}

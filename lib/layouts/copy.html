@@ -1,0 +1,11 @@
+<header class="mast"><a href="/">{{ site.title }}</a></header>
+<main>
+<article>
+{%- if page.title %}<h1>{{ page.title }}</h1>{% endif %}
+{%- if page.author or page.date %}<p class="by">{{ page.author }}{% if page.author and page.date %} · {% endif %}{{ page.date }}</p>{% endif %}
+{%- if page.tags %}<ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+<div class="body">
+{{ content }}
+</div>
+</article>
+</main>

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Upload a commit of this repository (main by default), as committed, to Cloudflare Pages project public-copy.
+# Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. civic-node deploys its pin the same way.
+set -eu
+cd "$(dirname "$0")/.."
+rev="${1:-$(git fetch -q origin main && git rev-parse FETCH_HEAD)}"
+out="$(mktemp -d)"
+trap 'rm -rf "$out"' EXIT
+git archive "$rev" | tar -x -C "$out"
+rm -rf "$out/bin" "$out/test" "$out/.github" "$out/.gitmodules"
+npx --yes wrangler@4 pages deploy "$out" --project-name "${PUBLIC_COPY_PROJECT:-public-copy}" --branch main \
+  --commit-hash "$rev" --commit-message "$(git log -1 --format=%s "$rev")" --commit-dirty=false

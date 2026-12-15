@@ -1,0 +1,6 @@
+[submodule ".jekyll-enough"]
+	path = .jekyll-enough
+	url = https://github.com/FCCN-ANTIBODY/jekyll-enough
+[submodule ".journal-engine"]
+	path = .journal-engine
+	url = https://github.com/fccn-antibody/journal.anecdote.channel
