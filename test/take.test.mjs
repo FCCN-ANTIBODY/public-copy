@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let pass = 0, fail = 0;
 const ok = (n, c) => c ? pass++ : (fail++, console.log("  FAIL: " + n));
-const run = (cwd, cmd, ...a) => execFileSync(cmd, a, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@example.invalid", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@example.invalid" };
+const run = (cwd, cmd, ...a) => execFileSync(cmd, a, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 const git = (cwd, ...a) => run(cwd, "git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", ...a);
 
 const tmp = mkdtempSync(join(tmpdir(), "take-test-"));
